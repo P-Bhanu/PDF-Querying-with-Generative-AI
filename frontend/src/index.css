@@ -53,7 +53,7 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: top;
+  justify-content: flex-start;
   align-items: center;
   min-height: 70vh;
 }
@@ -121,7 +121,6 @@ body {
   background: linear-gradient(90deg, #00c6ff, #0072ff);
   color: #ffffff;
   border: none;
-  border:2px solid orange;
   border-radius: 10px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;

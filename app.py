@@ -98,7 +98,7 @@ if uploaded_file is not None:
     if user_question:
         with st.spinner("Thinking..."):
             try:
-                answer = qa_chain.run(user_question)
+                answer = qa_chain.invoke({"query": user_question})["result"]
                 st.write("### Answer")
                 st.write(answer)
             except Exception as e:

@@ -1,13 +1,16 @@
 // src/services/api.js
 
 // const BACKEND_URL = 'http://localhost:8000'; // Change to your Render URL for production
-const BACKEND_URL = 'https://cognidocbackend.onrender.com'; // Change to your Render URL for production
+const BACKEND_URL = 'https://cognidocbackend.onrender.com';
+
+// Ping the backend on load so Render wakes up from sleep before the user uploads
+fetch(`${BACKEND_URL}/`).catch(() => {});
 
 export const uploadPdf = async (file) => {
     const formData = new FormData();
     formData.append('file', file);
 
-    const response = await fetch(`${BACKEND_URL}/upload`, {
+    const response = await fetch(`${BACKEND_URL}/upload/`, {
         method: 'POST',
         body: formData,
     });
@@ -21,7 +24,7 @@ export const uploadPdf = async (file) => {
 };
 
 export const queryDoc = async (question) => {
-    const response = await fetch(`${BACKEND_URL}/query`, {
+    const response = await fetch(`${BACKEND_URL}/query/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question }),

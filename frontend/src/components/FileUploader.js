@@ -13,7 +13,7 @@ function FileUploader({ onUploadSuccess }) {
 
         setLoading(true);
         setError('');
-        setMessage(`Processing '${file.name}'...`);
+        setMessage(`Processing '${file.name}'... (first load may take ~30s to wake the server)`);
 
         try {
             const data = await uploadPdf(file);
@@ -33,7 +33,7 @@ function FileUploader({ onUploadSuccess }) {
             <input type="file" accept=".pdf" onChange={handleFileChange} disabled={loading} />
             {loading && <p>{message}</p>}
             {error && <div className="error">{error}</div>}
-            {!loading && message && <p className="success">{message}</p>}
+            {!loading && !error && message && <p className="success">{message}</p>}
         </div>
     );
 }

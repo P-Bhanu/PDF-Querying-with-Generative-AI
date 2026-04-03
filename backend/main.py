@@ -82,8 +82,8 @@ async def process_query(request: QueryRequest):
             chain_type="stuff",
             retriever=vector_store.as_retriever()
         )
-        answer = qa_chain.run(request.question)
-        return {"answer": answer}
+        result = qa_chain.invoke({"query": request.question})
+        return {"answer": result["result"]}
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
